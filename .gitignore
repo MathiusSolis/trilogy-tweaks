@@ -1,0 +1,12 @@
+build/
+*.o
+*.bin
+*.asi
+dist/
+*.log
+# never commit game files or executables
+*.exe
+*.dll
+*.dat
+*.DAT
+*.gsc
