@@ -98,6 +98,37 @@ placed in fractions of the real screen width.
 moved `mov eax, [0x407E1BC]`, then `jmp 0x505A75`. Live tool: `tools/research/text_live.py PID apply K | k | revert |
 status`.
 
+## 4b. Icons placed next to a text
+
+Symptom with the text fix: in the cantina the stud counter is drawn as coin, digits, coin, and the coins overlapped
+the digits. The text draw stores the measured text size in `[0x374E9E4]` (and `[0x374E9E0]`); the HUD reads it twice
+to place the coins, at `0x4B3041` and `0x4B30C2` (`fld dword [0x374E9E4]`). The size is in fractions of the real
+screen width and the coins are in the 16:9 HUD space, so on a wider screen they end up too close.
+
+**Fix (verified at 3840x1080):** each read becomes `call stub; nop`, the stub does `fld [0x374E9E4]; fmul [K]; ret`
+with K = ratio / (16/9). The same fix as SagaTweaks' text-width reads in TCS. Live tool:
+`tools/research/textwidth_live.py`.
+
+## 4c. Resolutions the game "rejects" (Linux / Proton only)
+
+The game looks the configured width x height up in the adapter modes and creates the device; if that fails it
+retries 640x480 at 60 Hz (`FUN_005a8090`, the fallback at `0x5A88BF`). 3840x1080 always fell back.
+
+`tools/modes/modes.c` lists `EnumDisplaySettings` and `IDirect3D9::EnumAdapterModes`. Run in the game's prefix with
+GE-Proton 11-14, it showed that **Proton's own list of fullscreen modes has no 3840x1080** (it has the native
+5120x1440 and fixed sizes such as 2560x1080, 2560x1440, 1920x800). So any D3D9 game falls back; on Windows the real
+driver list is used. `NU_PCREFRESH 0` does not help.
+
+Fix, no code: add the mode with GE-Proton's environment variables (Lutris: game options, system, environment):
+
+```
+WINE_FULLSCREEN_FSR=1
+WINE_FULLSCREEN_FSR_CUSTOM_MODE=3840x1080
+```
+
+Verified with `modes.c` (3840x1080 at 60 and 120 Hz appears) and in game. The game stays at the monitor's real
+refresh rate under Proton (`NU_PCREFRESH` is ignored); cap it with `DXVK_FRAME_RATE=60` if needed.
+
 ## 5. Patch set for the future `.asi`
 
 | Site | Original | Patch |
@@ -105,18 +136,22 @@ status`.
 | `0x4C1A33` | float 0.5625 | height / width |
 | `0x4B1728` | `c7 46 14 00 00 80 3f` | jmp cave: `+0x48` ×= K, `+0x60` ×= K, then the original mov |
 | `0x505A70` | `e9` → `0x55FDE6` | jmp cave: `[esp+8]` ×= (16/9)/ratio, `mov eax,[0x407E1BC]`, `jmp 0x505A75` |
+| `0x4B3041`, `0x4B30C2` | `d9 05 e4 e9 74 03` | `call` stub: `fld [0x374E9E4]; fmul [K]; ret`, K = ratio/(16/9) |
 
 Caves used live: `0x5DC800` (studs, K at `0x5DC8F0`), `0x5DC880` (text, K at `0x5DC8F8`). The fixes assume the
 16:9 mode (`NU_PCWIDESCREEN 1`); the `.asi` should force that mode or patch all three.
 
 ## 6. Open items
 
-- **Resolution list:** the game rejects some resolutions written in `nuconfig.txt` and falls back to another mode
-  (3840x1080 → a much smaller one; 5120x1440, the monitor's native one, is accepted). Find the validation
-  against the enumerated display modes.
 - Cutscenes and title screen: in TCS both needed their own fix (cutscene FOV ratio, title-level projection).
-- **Frame rate:** above 60 fps without speeding up the game or breaking physics, timers and jumps. SagaTweaks'
-  `src/framerate.c` and `docs/AUDIT.md` are the map; each item has to be found again in LSW II.
+- **Frame rate (paused):** the engine already uses a measured dt (`[0x36F5EB0]`, measured by `FUN_005a95f0`,
+  capped at 5/60 by `FUN_005a68d0`); the 60 fps cap was only vsync. Under Proton the display stays at the monitor's
+  refresh, so the game has always run at 120 fps on a 120 Hz screen. Found so far at 120 fps: push blocks do not
+  slide (fine at 60). Push logic at `0x4928C0`: contact test `FUN_004899f0` (needs the per-frame contact flag
+  `+0xF2E`), timer `+0xD04 += 2*dt`, engaged above 0.25. A fast poll (`tools/research/push_watch.py`) shows `+0xF2E`
+  alternating every frame at 120 fps, even when walking. The contact-velocity port of SagaTweaks
+  (`asm/velrebuild.s`, at the hero mover's `call 0x590260` at `0x41F190`) helped only a little. Next step: record
+  the same at 60 fps and compare. SagaTweaks' `src/framerate.c` and `docs/AUDIT.md` remain the map.
 - LSW II imports `d3dx9_30.dll`; if it compiles shaders at run time like TCS, StutterFix's shader fix may port.
 - Configurable HUD width (as SagaTweaks' `HudWide`): needs every HUD element moved separately; not planned.
 
