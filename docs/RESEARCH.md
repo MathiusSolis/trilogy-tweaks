@@ -129,7 +129,7 @@ WINE_FULLSCREEN_FSR_CUSTOM_MODE=3840x1080
 Verified with `modes.c` (3840x1080 at 60 and 120 Hz appears) and in game. The game stays at the monitor's real
 refresh rate under Proton (`NU_PCREFRESH` is ignored); cap it with `DXVK_FRAME_RATE=60` if needed.
 
-## 5. Patch set for the future `.asi`
+## 5. Patch set (implemented in `src/trilogytweaks.c`)
 
 | Site | Original | Patch |
 |---|---|---|
@@ -138,8 +138,18 @@ refresh rate under Proton (`NU_PCREFRESH` is ignored); cap it with `DXVK_FRAME_R
 | `0x505A70` | `e9` → `0x55FDE6` | jmp cave: `[esp+8]` ×= (16/9)/ratio, `mov eax,[0x407E1BC]`, `jmp 0x505A75` |
 | `0x4B3041`, `0x4B30C2` | `d9 05 e4 e9 74 03` | `call` stub: `fld [0x374E9E4]; fmul [K]; ret`, K = ratio/(16/9) |
 
-Caves used live: `0x5DC800` (studs, K at `0x5DC8F0`), `0x5DC880` (text, K at `0x5DC8F8`). The fixes assume the
-16:9 mode (`NU_PCWIDESCREEN 1`); the `.asi` should force that mode or patch all three.
+During the live tests the patch code lived in the zero-filled end of `.text` (`0x5DC800`, `0x5DC880`, `0x5DCA40`). In
+the `.asi` the routines (`StudStub`, `TextStub`, `WidthStub`) are inside the DLL and read the factors from its own
+data, so nothing is written into the executable's free space. Every 200 ms the mod reads the back buffer size from
+the present parameters (`0x36EC0B0`, `0x36EC0B4`), and when the ratio changes it rewrites the camera immediate and the
+factors. On wide screens it keeps the 16:9 mode byte (settings `+0x0A` at `0x370E610` and `0x370DC04`) at 1, because
+all fixes are written for that mode. Narrower than 1.47 (4:3, 5:4) it restores 0.5625 and sets the factors to 1.
+
+Note for live patching: `.text` is read-only at run time. Writing through `/proc/<pid>/mem` bypasses that, but code
+in a cave must never store into `.text` (an early contact-velocity cave did and crashed the game).
+
+Verified with the `.asi` (no live patching) at 3840x1080: log `Ratio 3.5556: camera aspect 0.28125, HUD factor
+2.0000`, world, HUD, cantina counter and flying studs correct.
 
 ## 6. Open items
 
