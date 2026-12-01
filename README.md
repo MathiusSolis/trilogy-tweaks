@@ -6,6 +6,8 @@
 > modding specialist. Everything needed to check, rebuild or improve the work is in this repository, so that
 > someone with that expertise can verify it or take it further. See [docs/RESEARCH.md](docs/RESEARCH.md).
 
+**English** · [Español](README.es.md)
+
 A widescreen fix for **LEGO Star Wars II: The Original Trilogy** (PC, 2006, version 1.0), in the spirit of
 [SagaTweaks](https://github.com/rootBrz/SagaTweaks) for The Complete Saga (same TT Games engine family).
 
