@@ -162,7 +162,7 @@ Verified with the `.asi` (no live patching) at 3840x1080: log `Ratio 3.5556: cam
   alternating every frame at 120 fps, even when walking. The contact-velocity port of SagaTweaks
   (`asm/velrebuild.s`, at the hero mover's `call 0x590260` at `0x41F190`) helped only a little. Next step: record
   the same at 60 fps and compare. SagaTweaks' `src/framerate.c` and `docs/AUDIT.md` remain the map.
-- LSW II imports `d3dx9_30.dll`; if it compiles shaders at run time like TCS, StutterFix's shader fix may port.
+- LSW II imports `d3dx9_30.dll`; if it compiles shaders at run time like TCS, complete-tweaks' shader fix may port.
 - Configurable HUD width (as SagaTweaks' `HudWide`): needs every HUD element moved separately; not planned.
 
 ## 7. Tools

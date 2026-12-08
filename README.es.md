@@ -1,19 +1,20 @@
-# TrilogyTweaks
+# trilogy-tweaks
 
 > **Hecho con IA.** La ingeniería inversa, los parches y esta documentación los hizo un asistente de IA (Claude, de
-> Anthropic), trabajando en vivo sobre el juego con el autor, que probó cada paso en el juego y decidió cómo debía
-> verse y sentirse el resultado. El autor es programador, pero no especialista en bajo nivel/x86 ni en modding de
-> juegos. Todo lo necesario para comprobar, recompilar o mejorar el trabajo está en este repositorio, para que alguien
-> con esa experiencia pueda verificarlo o llevarlo más allá. Ver [docs/RESEARCH.md](docs/RESEARCH.md) (en inglés).
+> Anthropic), trabajando en el juego en vivo con el autor. El autor probó cada paso en el juego y decidió cómo debía
+> verse y sentirse el resultado. Es programador, pero no especialista en bajo nivel/x86 ni en modding de juegos. En
+> este repositorio está todo lo necesario para comprobar, recompilar o mejorar el trabajo, para que alguien con esa
+> experiencia pueda verificarlo o seguir desde ahí. Ver [docs/RESEARCH.md](docs/RESEARCH.md) (en inglés).
 
 [English](README.md) · **Español**
 
-Una corrección panorámica para **LEGO Star Wars II: The Original Trilogy** (PC, 2006, versión 1.0), en el espíritu de
-[SagaTweaks](https://github.com/rootBrz/SagaTweaks) para The Complete Saga (misma familia de motor de TT Games).
+**trilogy-tweaks** es una corrección panorámica para **LEGO Star Wars II: The Original Trilogy** (PC, 2006,
+versión 1.0). Se basa en [SagaTweaks](https://github.com/rootBrz/SagaTweaks), un parche para The Complete Saga: los
+dos juegos usan el mismo motor de TT Games.
 
-El juego solo conoce 4:3, 16:9 y 16:10 y estira cualquier cosa más ancha. Con TrilogyTweaks la imagen sigue la forma
-real de tu pantalla (21:9, 32:9, cualquier forma): el mundo se ensancha hacia los lados, mientras que el HUD, el
-texto y los menús siguen siendo una composición 16:9 centrada, de modo que nada se estira ni se dispersa.
+El juego solo conoce 4:3, 16:9 y 16:10 y estira cualquier cosa más ancha. Con trilogy-tweaks la imagen sigue la forma
+real de tu pantalla (21:9, 32:9, cualquier forma). El mundo se ensancha hacia los lados, mientras que el HUD, el
+texto y los menús se mantienen en una composición 16:9 centrada, así nada se estira ni se desparrama.
 
 ## Qué hace
 
@@ -24,31 +25,33 @@ texto y los menús siguen siendo una composición 16:9 centrada, de modo que nad
 | Piezas voladoras | Una pieza recogida vuela al contador desde donde estaba, con su tamaño | 21:9, 32:9 |
 | Iconos junto a un texto | El contador de piezas de la cantina mantiene su espaciado moneda, dígitos, moneda | 32:9 |
 
-En pantallas 4:3 y 5:4 el juego se deja tal como está.
+En pantallas 4:3 y 5:4 el juego queda como está.
 
 ## Instalación
 
+Por ahora no hay releases para descargar: hay que compilarlo (ver [Compilar desde el código fuente](#compilar-desde-el-código-fuente)).
+Más adelante se publicarán releases listas para usar.
+
 Requisitos:
-- **LEGO Star Wars II: The Original Trilogy, versión 1.0 para PC** (`LegoStarWarsII.exe`). Las demás versiones se
-  detectan y se dejan sin tocar (ver el registro).
+- **LEGO Star Wars II: The Original Trilogy, versión 1.0 para PC** (`LegoStarWarsII.exe`). Las otras versiones se
+  detectan y no se tocan (ver el registro).
 - Un cargador de ASI: [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader), compilación Win32,
   renombrado a **`dinput8.dll`** (el juego carga DirectInput 8).
 
 Pasos:
-1. Descarga `TrilogyTweaks.asi` y `TrilogyTweaks.ini` desde las versiones publicadas (releases), o compílalos (ver
-   abajo).
+1. Compila `TrilogyTweaks.asi` y `TrilogyTweaks.ini` (ver [Compilar desde el código fuente](#compilar-desde-el-código-fuente)).
 2. Copia `dinput8.dll`, `TrilogyTweaks.asi` y `TrilogyTweaks.ini` a la carpeta del juego, junto a
    `LegoStarWarsII.exe`.
 3. En las opciones del juego, activa el **modo panorámico** (`NU_PCWIDESCREEN 1` en `nuconfig.txt`). El mod también
    lo fuerza en pantallas panorámicas.
 4. Inicia el juego. `TrilogyTweaks.log` aparece junto al `.asi`. Debería decir `Installed` y la relación de aspecto
-   encontrada, por ejemplo `Ratio 3.5556: camera aspect 0.28125, HUD factor 2.0000` en 32:9.
+   que encontró, por ejemplo `Ratio 3.5556: camera aspect 0.28125, HUD factor 2.0000` en 32:9.
 
 Para desinstalar, borra `TrilogyTweaks.asi`.
 
 ### Linux / Steam Deck (Proton, Lutris)
 
-- **Cargar el cargador de ASI.** Wine solo usa un `dinput8.dll` nativo cuando se le pide. Añade esta variable de
+- **Cargar el cargador de ASI.** Wine solo usa un `dinput8.dll` nativo si se lo indicas. Agrega esta variable de
   entorno (Lutris: opciones del juego, opciones del sistema, variables de entorno; Steam: opciones de lanzamiento
   `WINEDLLOVERRIDES="dinput8=n,b" %command%`):
   ```
@@ -56,13 +59,13 @@ Para desinstalar, borra `TrilogyTweaks.asi`.
   ```
 - **Resoluciones que faltan.** Proton ofrece a los juegos su propia lista de modos a pantalla completa, que puede no
   incluir tu resolución (3840x1080 en un monitor de 5120x1440, por ejemplo); entonces el juego vuelve a 640x480. No
-  es culpa del juego ni del mod. Añade el modo con GE-Proton:
+  es un problema del juego ni del mod. Agrega el modo con GE-Proton:
   ```
   WINE_FULLSCREEN_FSR=1
   WINE_FULLSCREEN_FSR_CUSTOM_MODE=3840x1080
   ```
 - **Tasa de fotogramas.** Bajo Proton el juego corre a la frecuencia de refresco real del monitor (120 fps en una
-  pantalla de 120 Hz, diga lo que diga `NU_PCREFRESH`), y algunas mecánicas fallan por encima de 60 fps (los bloques
+  pantalla de 120 Hz, sin importar lo que diga `NU_PCREFRESH`), y algunas mecánicas fallan por encima de 60 fps (los bloques
   empujables no se deslizan). Limítala:
   ```
   DXVK_FRAME_RATE=60
@@ -80,11 +83,11 @@ AspectRatio = auto
 | Valor | Significado |
 |---|---|
 | `auto` (predeterminado) | La forma de la resolución del juego. Sigue los cambios de resolución hechos en el menú de opciones. |
-| `16:9`, `16:10`, `21:9`, `32:9`, cualquier `ancho:alto` (p. ej. `3840:1080`) | Fuerza esa forma. |
+| `16:9`, `16:10`, `21:9`, `32:9`, cualquier `ancho:alto` (p. ej. `3840:1080`) | Fuerza esa proporción. |
 | un número, p. ej. `2.37` | Fuerza esa relación ancho / alto. |
 
-Forzar una forma distinta a la de tu pantalla hace que la imagen se vea estirada; está pensado para jugar en ventana o
-para pruebas.
+Si fuerzas una forma distinta a la de tu pantalla, la imagen se ve estirada. Sirve para jugar en ventana o para
+hacer pruebas.
 
 ## Compilar desde el código fuente
 
@@ -96,18 +99,18 @@ make          # builds TrilogyTweaks.asi
 make dist     # dist/TrilogyTweaks-1.0.zip: TrilogyTweaks.asi, TrilogyTweaks.ini, README.md, LICENSE
 ```
 
-En otros sistemas sirve cualquier toolchain MinGW-w64 i686. Todo el mod es `src/trilogytweaks.c`: el código del parche
-(pequeñas rutinas x86) está escrito en línea en el mismo archivo.
+En otros sistemas sirve cualquier toolchain MinGW-w64 i686. Todo trilogy-tweaks está en `src/trilogytweaks.c`, y el
+código del parche (rutinas x86 pequeñas) va dentro del mismo archivo.
 
 ## Cómo funciona (versión corta)
 
 - Los archivos `.asi` son DLL normales de Windows con otra extensión; el cargador de ASI (`dinput8.dll`) carga todos
   los `.asi` de la carpeta.
 - El juego tiene tres modos de aspecto, cada uno con un aspecto de cámara fijo (4:3 0.75, 16:9 0.5625, 16:10 0.625),
-  establecido en cada fotograma por la configuración de cámara `FUN_004c1900`. En el modo 16:9 el mod escribe en su
+  que se define en cada fotograma en la configuración de cámara `FUN_004c1900`. En el modo 16:9 el mod escribe en su
   lugar la altura / ancho reales.
-- El HUD se dibuja con una proyección 16:9 fija, así que sigue siendo una composición 16:9 centrada. Tres cosas no la
-  seguían y se corrigen con K = ratio / (16/9):
+- El HUD se dibuja con una proyección 16:9 fija, así que sigue siendo una composición 16:9 centrada. Hay tres cosas que no la
+  seguían, y se corrigen con K = ratio / (16/9):
   - el texto se coloca en fracciones del ancho real de la pantalla: su x se escala por 1 / K;
   - el efecto de "volar al contador" calcula su punto de partida y su tamaño con la cámara del mundo: la x inicial y el
     tamaño se escalan por K;
@@ -119,13 +122,14 @@ Los detalles, las direcciones y cómo se encontró cada una están en [docs/RESE
 
 ## Planificado (no incluido en esta versión)
 
-Esto está planificado para versiones futuras; no se ha descartado.
+Esto está planeado para versiones futuras; no se ha descartado.
 
-- **Tasas de fotogramas por encima de 60 fps** sin romper la física ni los temporizadores, como hace SagaTweaks para
+- **Tasas de fotogramas por encima de 60 fps** sin romper la física ni los temporizadores, como hace SagaTweaks en
   The Complete Saga. El motor ya usa un tiempo de fotograma medido, así que la mayor parte del juego funciona a
   120 fps, pero algunas mecánicas no: los bloques empujables no se deslizan. Los primeros hallazgos están en
   [docs/RESEARCH.md](docs/RESEARCH.md) (en inglés).
-- **Tirones** en algunos lugares (el primer nivel en particular), como se hizo para The Complete Saga en StutterFix.
+- **Tirones** en algunos lugares (sobre todo en el primer nivel). [complete-tweaks](https://github.com/MathiusSolis/complete-tweaks)
+  ya los corrige en The Complete Saga.
 - **Escenas y pantalla de título:** no se revisaron en detalle con relaciones de aspecto muy anchas; en The Complete
   Saga ambas necesitaron su propia corrección.
 
@@ -144,7 +148,7 @@ docs/RESEARCH.md        reverse-engineering notes and findings
 ## Créditos
 
 - [SagaTweaks](https://github.com/rootBrz/SagaTweaks) de rootBrz: su trabajo sobre la relación de aspecto en The
-  Complete Saga fue el mapa para encontrar el mismo código en LEGO Star Wars II. No se incluye código de SagaTweaks.
+  Complete Saga sirvió para encontrar el mismo código en LEGO Star Wars II. No se incluye código de SagaTweaks.
 - [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) de ThirteenAG.
 - Herramientas: Ghidra, capstone, gdb, Linux `perf`, GNU binutils / MinGW-w64.
 

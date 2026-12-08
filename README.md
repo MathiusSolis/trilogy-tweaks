@@ -1,19 +1,20 @@
-# TrilogyTweaks
+# trilogy-tweaks
 
-> **Made with AI.** The reverse engineering, the patches, and this documentation were done by an AI
-> assistant (Claude, by Anthropic), working live on the game with the author, who tested every step in-game
-> and decided how the result should look and feel. The author is a programmer, but not a low-level/x86 or game
-> modding specialist. Everything needed to check, rebuild or improve the work is in this repository, so that
-> someone with that expertise can verify it or take it further. See [docs/RESEARCH.md](docs/RESEARCH.md).
+> **Made with AI.** The reverse engineering, the patches and this documentation were done by an AI assistant
+> (Claude, by Anthropic), working on the game live with the author. The author tested every step in the game and
+> decided how the result should look and feel. He is a programmer, but not a specialist in low-level/x86 or game
+> modding. Everything needed to check, rebuild or improve the work is in this repository, so someone with that
+> experience can verify it or take it further. See [docs/RESEARCH.md](docs/RESEARCH.md).
 
 **English** · [Español](README.es.md)
 
-A widescreen fix for **LEGO Star Wars II: The Original Trilogy** (PC, 2006, version 1.0), in the spirit of
-[SagaTweaks](https://github.com/rootBrz/SagaTweaks) for The Complete Saga (same TT Games engine family).
+**trilogy-tweaks** is a widescreen fix for **LEGO Star Wars II: The Original Trilogy** (PC, 2006, version 1.0). It is
+based on [SagaTweaks](https://github.com/rootBrz/SagaTweaks), a patch for The Complete Saga: both games use the same
+TT Games engine.
 
-The game only knows 4:3, 16:9 and 16:10 and stretches anything wider. With TrilogyTweaks the picture follows the
-real shape of your screen (21:9, 32:9, any shape): the world widens sideways, while the HUD, text and menus stay a
-centred 16:9 layout, so nothing is stretched or spread out.
+The game only knows 4:3, 16:9 and 16:10 and stretches anything wider. With trilogy-tweaks the picture follows the
+real shape of your screen (21:9, 32:9, any shape). The world widens sideways, while the HUD, text and menus stay in
+a centred 16:9 layout, so nothing is stretched or spread out.
 
 ## What it does
 
@@ -28,6 +29,9 @@ On 4:3 and 5:4 screens the game is left as it is.
 
 ## Installation
 
+There are no releases to download yet, so for now you have to build it from source (see
+[Building from source](#building-from-source)). Ready-to-use releases are planned.
+
 Requirements:
 - **LEGO Star Wars II: The Original Trilogy, PC version 1.0** (`LegoStarWarsII.exe`). Other versions are detected
   and left alone (see the log).
@@ -35,26 +39,26 @@ Requirements:
   **`dinput8.dll`** (the game loads DirectInput 8).
 
 Steps:
-1. Download `TrilogyTweaks.asi` and `TrilogyTweaks.ini` from the releases, or build them (see below).
+1. Build `TrilogyTweaks.asi` and `TrilogyTweaks.ini` (see [Building from source](#building-from-source)).
 2. Copy `dinput8.dll`, `TrilogyTweaks.asi` and `TrilogyTweaks.ini` into the game folder, next to
    `LegoStarWarsII.exe`.
 3. In the game's options, turn **widescreen on** (`NU_PCWIDESCREEN 1` in `nuconfig.txt`). The mod also forces it on
    wide screens.
-4. Start the game. `TrilogyTweaks.log` appears next to the `.asi`. It should say `Installed` and the ratio found, for
-   example `Ratio 3.5556: camera aspect 0.28125, HUD factor 2.0000` at 32:9.
+4. Start the game. `TrilogyTweaks.log` shows up next to the `.asi`. It should say `Installed` and the ratio it found,
+   for example `Ratio 3.5556: camera aspect 0.28125, HUD factor 2.0000` at 32:9.
 
 To uninstall, delete `TrilogyTweaks.asi`.
 
 ### Linux / Steam Deck (Proton, Lutris)
 
-- **Load the ASI loader.** Wine only uses a native `dinput8.dll` when asked. Add this environment variable (Lutris:
+- **Load the ASI loader.** Wine only uses a native `dinput8.dll` if you tell it to. Add this environment variable (Lutris:
   game options, system options, environment variables; Steam: launch options `WINEDLLOVERRIDES="dinput8=n,b" %command%`):
   ```
   WINEDLLOVERRIDES=dinput8=n,b
   ```
 - **Missing resolutions.** Proton offers games its own list of fullscreen modes, which may lack your resolution
-  (3840x1080 on a 5120x1440 monitor, for example); the game then falls back to 640x480. This is not the game or the
-  mod. Add the mode with GE-Proton:
+  (3840x1080 on a 5120x1440 monitor, for example); the game then falls back to 640x480. This is not a problem of the game or
+  the mod. Add the mode with GE-Proton:
   ```
   WINE_FULLSCREEN_FSR=1
   WINE_FULLSCREEN_FSR_CUSTOM_MODE=3840x1080
@@ -77,8 +81,8 @@ AspectRatio = auto
 | Value | Meaning |
 |---|---|
 | `auto` (default) | The shape of the game's resolution. It follows resolution changes made in the options menu. |
-| `16:9`, `16:10`, `21:9`, `32:9`, any `width:height` (e.g. `3840:1080`) | Force that shape. |
-| a number, e.g. `2.37` | Force that width / height ratio. |
+| `16:9`, `16:10`, `21:9`, `32:9`, any `width:height` (e.g. `3840:1080`) | Forces that shape. |
+| a number, e.g. `2.37` | Forces that width / height ratio. |
 
 Forcing a shape other than your screen's makes the picture look stretched; it is meant for windowed play or
 testing.
@@ -93,8 +97,8 @@ make          # builds TrilogyTweaks.asi
 make dist     # dist/TrilogyTweaks-1.0.zip: TrilogyTweaks.asi, TrilogyTweaks.ini, README.md, LICENSE
 ```
 
-Any i686 MinGW-w64 toolchain works on other systems. The whole mod is `src/trilogytweaks.c`: the patch code
-(small x86 routines) is written inline in the same file.
+On other systems any i686 MinGW-w64 toolchain works. All of trilogy-tweaks is in `src/trilogytweaks.c`, and the
+patch code (small x86 routines) is written inline in the same file.
 
 ## How it works (short version)
 
@@ -120,7 +124,8 @@ These are planned for future versions; they are not dropped.
 - **Frame rates above 60 fps** without breaking physics and timers, like SagaTweaks does for The Complete Saga. The
   engine already uses a measured frame time, so most of the game works at 120 fps, but some mechanics do not: push
   blocks do not slide. First findings are in [docs/RESEARCH.md](docs/RESEARCH.md).
-- **Stutter** in some places (first level in particular), as done for The Complete Saga in StutterFix.
+- **Stutter** in some places (the first level in particular). [complete-tweaks](https://github.com/MathiusSolis/complete-tweaks)
+  already fixes it in The Complete Saga.
 - **Cutscenes and the title screen** were not checked in detail at very wide ratios; in The Complete Saga both
   needed their own fix.
 
@@ -138,8 +143,8 @@ docs/RESEARCH.md        reverse-engineering notes and findings
 
 ## Credits
 
-- [SagaTweaks](https://github.com/rootBrz/SagaTweaks) by rootBrz: its aspect-ratio work in The Complete Saga was
-  the map for finding the same code in LEGO Star Wars II. No SagaTweaks code is included.
+- [SagaTweaks](https://github.com/rootBrz/SagaTweaks) by rootBrz: its aspect-ratio work in The Complete Saga showed
+  where to find the same code in LEGO Star Wars II. No SagaTweaks code is included.
 - [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) by ThirteenAG.
 - Tools: Ghidra, capstone, gdb, Linux `perf`, GNU binutils / MinGW-w64.
 
