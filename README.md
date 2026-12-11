@@ -1,10 +1,11 @@
 # trilogy-tweaks
 
-> **Made with AI.** The reverse engineering, the patches and this documentation were done by an AI assistant
-> (Claude, by Anthropic), working on the game live with the author. The author tested every step in the game and
-> decided how the result should look and feel. He is a programmer, but not a specialist in low-level/x86 or game
-> modding. Everything needed to check, rebuild or improve the work is in this repository, so someone with that
-> experience can verify it or take it further. See [docs/RESEARCH.md](docs/RESEARCH.md).
+> **Made with AI.** All the technical work in this repository was done by Claude, Anthropic's AI assistant: the
+> reverse engineering, the code and the documentation. We worked on the live game together: I tested every step and
+> decided how it had to turn out, and the result is what I was after. I did not review the code in detail; I am a
+> programmer, but not a specialist in low-level/x86 or game modding. That is why I left everything needed to check,
+> rebuild or improve the work here, in case someone with that experience wants to review it or take it further. See
+> [docs/RESEARCH.md](docs/RESEARCH.md).
 
 **English** · [Español](README.es.md)
 
