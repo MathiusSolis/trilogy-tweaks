@@ -28,6 +28,12 @@ a centred 16:9 layout, so nothing is stretched or spread out.
 
 On 4:3 and 5:4 screens the game is left as it is.
 
+## Other versions
+
+This mod is made for the version given in the requirements. If the mod does not recognise the executable, it changes
+nothing and says so in the log. For any other version, the code is open: the addresses and how each one was found are
+in [docs/RESEARCH.md](docs/RESEARCH.md), so it can be adapted, by hand or with the help of an AI.
+
 ## Installation
 
 There are no releases to download yet, so for now you have to build it from source (see

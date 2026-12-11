@@ -28,6 +28,13 @@ texto y los menús se mantienen en una composición 16:9 centrada, así nada se 
 
 En pantallas 4:3 y 5:4 el juego queda como está.
 
+## Otras versiones
+
+Este mod está hecho para la versión indicada en los requisitos. Si el mod no reconoce el ejecutable, no toca nada y
+lo indica en el registro. Para cualquier otra versión, el código está abierto: las direcciones y cómo se encontró
+cada una están en [docs/RESEARCH.md](docs/RESEARCH.md) (en inglés), así que se puede adaptar, a mano o con ayuda de
+una IA.
+
 ## Instalación
 
 Por ahora no hay releases para descargar: hay que compilarlo (ver [Compilar desde el código fuente](#compilar-desde-el-código-fuente)).
