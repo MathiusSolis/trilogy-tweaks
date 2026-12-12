@@ -140,9 +140,8 @@ Esto está planeado para versiones futuras; no se ha descartado.
   ya los corrige en The Complete Saga.
 - **Escenas y pantalla de título:** no se revisaron en detalle con relaciones de aspecto muy anchas; en The Complete
   Saga ambas necesitaron su propia corrección.
-- Un ajuste del **campo de visión (FOV)** de la cámara, como el de
-  [pirates-tweaks](https://github.com/MathiusSolis/pirates-tweaks): útil en pantallas panorámicas, donde la vista puede
-  sentirse demasiado cerrada.
+- Un ajuste del **campo de visión (FOV)** de la cámara. En pantallas muy panorámicas el juego puede sentirse como
+  con zoom; el ajuste de FOV aleja un poco la cámara para que veas más a tu alrededor.
 
 ## Estructura del repositorio
 

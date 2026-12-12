@@ -135,8 +135,8 @@ These are planned for future versions; they are not dropped.
   already fixes it in The Complete Saga.
 - **Cutscenes and the title screen** were not checked in detail at very wide ratios; in The Complete Saga both
   needed their own fix.
-- A **camera field-of-view (FOV)** setting, like the one in
-  [pirates-tweaks](https://github.com/MathiusSolis/pirates-tweaks): useful on wide screens, where the view can feel too tight.
+- A **camera field-of-view (FOV)** setting. On very wide screens the game can feel zoomed in; the FOV setting
+  pulls the camera back a little so you see more around you.
 
 ## Repository layout
 
