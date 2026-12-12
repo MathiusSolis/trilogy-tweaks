@@ -148,6 +148,17 @@ tools/ghidra/           headless Ghidra script used to decompile functions
 docs/RESEARCH.md        reverse-engineering notes and findings
 ```
 
+## Related
+
+The same kind of engine fixes, done the same way, for the other games of the series:
+- LEGO Star Wars (2005): [lsw-tweaks](https://github.com/MathiusSolis/lsw-tweaks).
+- LEGO Star Wars: The Complete Saga: [complete-tweaks](https://github.com/MathiusSolis/complete-tweaks).
+- LEGO Pirates of the Caribbean: [pirates-tweaks](https://github.com/MathiusSolis/pirates-tweaks).
+- LEGO Indiana Jones: The Original Adventures: [indy-tweaks](https://github.com/MathiusSolis/indy-tweaks).
+- LEGO Indiana Jones 2: The Adventure Continues: [indy-adventures-tweaks](https://github.com/MathiusSolis/indy-adventures-tweaks).
+- LEGO Batman 2: DC Super Heroes: [lego-batman2-tweaks](https://github.com/MathiusSolis/lego-batman2-tweaks).
+- The LEGO Movie Videogame: [lego-movie-tweaks](https://github.com/MathiusSolis/lego-movie-tweaks).
+
 ## Credits
 
 - [SagaTweaks](https://github.com/rootBrz/SagaTweaks) by rootBrz: its aspect-ratio work in The Complete Saga showed
