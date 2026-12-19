@@ -152,6 +152,18 @@ tools/ghidra/           headless Ghidra script used to decompile functions
 docs/RESEARCH.md        reverse-engineering notes and findings
 ```
 
+## Bugs and contributing
+
+If you find a bug, something that does not work well or a new problem in the game, for example at high frame rates, open
+an [issue](https://github.com/MathiusSolis/trilogy-tweaks/issues) in this repository. It helps a lot to say:
+- in which level it happens, and when;
+- your frame rate, and whether you play on Windows or Linux;
+- whether it also happens without the mod;
+- the mod's log file (`TrilogyTweaks.log`).
+
+If you want to fix it yourself, pull requests are welcome. The idea is to gather the improvements here, so that they
+are useful to everyone.
+
 ## Related
 
 The same kind of engine fixes, done the same way, for the other games of the series:
