@@ -19,6 +19,8 @@ texto y los menús se mantienen en una composición 16:9 centrada, así nada se 
 
 ## Qué hace
 
+### Pantalla panorámica
+
 | Corrección | Resultado | Probado |
 |---|---|---|
 | Cámara | El mundo conserva sus proporciones y muestra más a los lados (Hor+) | 2560x1080 (21:9), 3840x1080 y 5120x1440 (32:9) |

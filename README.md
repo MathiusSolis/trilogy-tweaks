@@ -19,6 +19,8 @@ a centred 16:9 layout, so nothing is stretched or spread out.
 
 ## What it does
 
+### Wide screens
+
 | Fix | Result | Tested |
 |---|---|---|
 | Camera | The world keeps its proportions and shows more at the sides (Hor+) | 2560x1080 (21:9), 3840x1080 and 5120x1440 (32:9) |
